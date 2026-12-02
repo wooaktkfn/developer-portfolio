@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d5e0d8"/></pattern><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 10 5-10 5z" fill="#356448"/></marker></defs>
+<rect width="640" height="290" fill="#e9efe7"/><rect width="640" height="290" fill="url(#g)"/>
+<path d="M211 145H252m136 0h41" stroke="#356448" stroke-width="2" marker-end="url(#a)" fill="none"/>
+<g font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">
+<rect x="85" y="113" width="120" height="64" rx="7" fill="#fbfcf8" stroke="#708b7b"/><text x="145" y="149" fill="#245646">HOST</text>
+<rect x="260" y="113" width="120" height="64" rx="7" fill="#245646" stroke="#708b7b"/><text x="320" y="149" fill="#fff">CHECKPOINT</text>
+<rect x="435" y="113" width="120" height="64" rx="7" fill="#fbfcf8" stroke="#708b7b"/><text x="495" y="149" fill="#245646">REJOIN</text>
+</g></svg>

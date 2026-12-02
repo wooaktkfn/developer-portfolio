@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { sitePath } from '../../lib/paths';
+import Document from '../../components/Document.astro';
+import type { Entry } from '../../lib/content';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Tags from '../../components/Tags.astro';
+import { projects, articles } from '../../lib/content';
+
+export const getStaticPaths = () => projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+interface Props { project: Entry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+const draft = 'preview' in project ? project.preview : undefined;
+const rendered = 'preview' in project ? undefined : await render(project);
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? draft?.headings ?? [];
+const related = articles.filter((article) => article.data.project === project.id);
+---
+<Layout title={data.title} description={data.description}>
+  <article class="wrap page section">
+    <a class="back" href={sitePath('projects/')}>← 프로젝트</a>
+    <header class="detail-head">
+      <p class="eyebrow">{data.type} · {data.status}</p>
+      <h1>{data.title}</h1><p class="lede">{data.description}</p>
+      <Tags tags={data.tags} />
+      {data.environment && <p class="period">지원 환경 · {data.environment}</p>}
+      {data.period && <p class="period">자료 시점 · {data.period}</p>}
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">한눈에 보기</h2><ul>{data.summary.map((line) => <li>{line}</li>)}</ul>
+    </section>
+    {(data.contribution || data.outcome || (draft && data.featured)) && <div class="case-facts">
+      {data.outcome && <section><h2>확인된 결과</h2><p>{data.outcome}</p></section>}
+      {data.contribution ? <section><h2>담당 업무</h2><p>{data.contribution.role}{data.contribution.period && ' · ' + data.contribution.period}</p><ul>{data.contribution.scope.map((item) => <li>{item}</li>)}</ul>{data.contribution.collaboration && <p>협업 방식 · {data.contribution.collaboration}</p>}{data.contribution.ai && <p>AI 활용·검증 · {data.contribution.ai}</p>}{data.publication === "approved" && <p><a href={sitePath("about/") + "#development-process"}>AI 활용과 검증 방식 ↗</a></p>}</section>
+        : draft && data.featured && <section data-role-pending><h2>개인 기여</h2><p>담당 업무와 참여 기간은 확인 대기 중입니다.</p></section>}
+    </div>}
+    <ProjectVisual data={data} />
+    <Document headings={headings}>{Content ? <Content /> : <Fragment set:html={draft?.html} />}{data.source && <p><a href={data.source}>공개 저장소 ↗</a></p>}</Document>
+    {related.length > 0 && <section class="related"><h2>연관 기술 글</h2><div class="article-list">{related.map((article) => <ArticleRow article={article} />)}</div></section>}
+  </article>
+</Layout>

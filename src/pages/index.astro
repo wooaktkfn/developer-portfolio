@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import { projects, articles } from '../lib/content';
+import { sitePath, projectUrl } from '../lib/paths';
+
+const featured = projects.filter(({data}) => data.featured).slice(0, 7);
+const featuredWork = featured.filter(({data}) => data.type === '실무 프로젝트');
+const featuredPersonal = featured.filter(({data}) => data.type !== '실무 프로젝트');
+const areas = [
+  { title: 'BIM·CAD 자동화', match: ['Revit API', 'Civil 3D', 'Navisworks'] },
+  { title: 'Windows 응용 소프트웨어', match: ['Windows UI Automation', 'WPF'] },
+  { title: '파일·데이터 처리', match: ['PRC', 'SQLite', 'MP4'] },
+  { title: '검증과 배포', match: ['테스트 자동화'] },
+].map((area) => ({ ...area, entry: area.match.map((tag) => featured.find(({data}) => data.tags.includes(tag))).find(Boolean) }));
+const featuredNotes = [...new Set([
+  ...featured.flatMap(({id}) => {
+    const match = articles.find(({data}) => data.project === id);
+    return match ? [match] : [];
+  }),
+  ...articles,
+])].slice(0, 3);
+---
+<Layout title="개발 포트폴리오" description="BIM·CAD 자동화, Windows 응용 소프트웨어, 테스트와 배포의 C#/.NET 기술 사례.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> C# / .NET · BIM / CAD · Windows</p>
+        <h1>C#/.NET<br /><em>소프트웨어 개발자</em></h1>
+        <p class="lede">2024년 8월 KCMC DX솔루션본부에 개발자로 입사했습니다. Revit 애드인과 Navisworks 내보내기 도구의 개발을 전담했습니다. Revit 애드인은 기획자와 요구사항을 구체화해 사내에 배포했습니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href={featured.length ? '#featured' : sitePath('projects/')}>대표 사례 보기 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href={sitePath('blog/')}>기술 블로그</a>
+          <a class="text-link profile-link" href={sitePath('about/')}>경력·기술 소개</a><a class="text-link profile-link" href="https://github.com/wooaktkfn">GitHub ↗</a>
+        </div>
+        <p class="catalog"><span><strong data-catalog-count="projects">{projects.length}</strong>개 프로젝트</span><span><strong data-catalog-count="blog">{articles.length}</strong>편 기술 글</span></p>
+      </div>
+      <section class="hero-panel" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="panel-label">기술 영역</h2>
+        {areas.map(({ title, entry }) => <div class="panel-stage"><div>
+          <strong>{entry ? <a href={projectUrl(entry.id)}>{title} <span aria-hidden="true">↗</span></a> : title}</strong>
+          {entry && <small>{entry.data.title}</small>}
+        </div></div>)}
+      </section>
+    </div>
+  </section>
+  {featured.length > 0 && <section class="wrap section" id="featured">
+    <div class="section-head"><h2>대표 프로젝트</h2><a class="text-link" href={sitePath('projects/')}>전체 프로젝트 <span aria-hidden="true">↗</span></a></div>
+    {featuredWork.length > 0 && <section class="project-group"><h3>회사 실무</h3><div class="cards">{featuredWork.map((project) => <ProjectCard project={project} cover />)}</div></section>}{featuredPersonal.length > 0 && <section class="project-group"><h3>개인 개발</h3><div class="cards feature-cards">{featuredPersonal.map((project) => <ProjectCard project={project} cover />)}</div></section>}
+  </section>}
+  {articles.length > 0 && <section class="section blog-band">
+    <div class="wrap">
+      <div class="section-head"><h2>기술 블로그</h2><a class="text-link" href={sitePath('blog/')}>모든 글 <span aria-hidden="true">↗</span></a></div>
+      <div class="article-list">{featuredNotes.map((article) => <ArticleRow article={article} />)}</div>
+    </div>
+  </section>}
+</Layout>

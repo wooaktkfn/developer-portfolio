@@ -1,0 +1,19 @@
+---
+import type { Entry } from '../lib/content';
+import { projectUrl, mediaUrl } from '../lib/paths';
+import Tags from './Tags.astro';
+
+interface Props { project: Entry<'projects'>; cover?: boolean }
+const { project, cover = false } = Astro.props;
+const { title, description, type, status, tags, focus, visual, media } = project.data;
+const thumbnail = media?.[0] ?? (visual ? { file: visual + '.svg', width: 640, height: 290, kind: '개념도' } : undefined);
+---
+<article class="project-card" data-project data-focus={focus} data-type={type} data-status={status} data-tech={tags.join('|')} data-search={[title, description, type, status, focus, ...tags].join(' ')}>
+  {cover && thumbnail && <div class="cover" data-kind={thumbnail.kind}><img src={mediaUrl(thumbnail.file)} alt="" width={thumbnail.width} height={thumbnail.height} decoding="async" /></div>}
+  <div class="project-copy">
+    <p class="card-meta">{type}<span aria-hidden="true"> · </span>{status}</p>
+    <h3><a href={projectUrl(project.id)}>{title}<span aria-hidden="true"> ↗</span></a></h3>
+    <p class="card-description">{description}</p>
+    <Tags tags={tags} />
+  </div>
+</article>

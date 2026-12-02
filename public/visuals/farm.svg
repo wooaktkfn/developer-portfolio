@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+ <rect width="640" height="290" fill="#e5edda"/>
+ <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ccd9c2"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 10 5-10 5z" fill="#50705c"/></marker></defs>
+ <rect width="640" height="290" fill="url(#grid)"/>
+ <g fill="none" stroke="#50705c" stroke-width="2" marker-end="url(#arrow)"><path d="M210 139h63"/><path d="M368 139h62"/><path d="M320 184v31h159v-26" stroke-dasharray="5 4"/></g>
+ <g stroke="#829b83" stroke-width="1.5">
+  <rect x="117" y="95" width="92" height="90" rx="12" fill="#fbfcf6"/><rect x="274" y="95" width="92" height="90" rx="12" fill="#28513e"/><rect x="432" y="95" width="92" height="90" rx="12" fill="#fbfcf6"/>
+ </g>
+ <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path stroke="#356448" d="M151 142h25m-25 8h25m-12-24c-5-5-13-7-17-3 0 5 5 12 17 12m0-9c3-6 11-10 16-6-1 8-6 12-16 15v13"/>
+  <path stroke="#e1efb4" d="m310 125-8 16h15l-3 16 17-23h-13l5-9z"/>
+  <path stroke="#356448" d="M465 151v-22h27v22zm4 0v-6l6-2 4 3 7-9 4 2"/>
+ </g>
+ <g text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1"><text x="163" y="75" fill="#356448">INPUT</text><text x="320" y="75" fill="#356448">SIMULATION</text><text x="478" y="75" fill="#356448">TELEMETRY</text></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+ <rect width="640" height="290" fill="#ececf8"/>
+ <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dcdcf1"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 10 5-10 5z" fill="#59568a"/></marker></defs>
+ <rect width="640" height="290" fill="url(#grid)"/>
+ <g fill="none" stroke="#59568a" stroke-width="2" marker-end="url(#arrow)"><path d="M221 145h65"/><path d="M354 145h66"/></g>
+ <rect x="104" y="96" width="115" height="96" rx="13" fill="#fcfbff" stroke="#9a98bd"/><rect x="421" y="96" width="115" height="96" rx="13" fill="#f8f7ff" stroke="#9a98bd"/>
+ <circle cx="320" cy="145" r="32" fill="#4d4980"/>
+ <g stroke-width="3" stroke-linecap="round" fill="none"><path d="M128 144h67m-67 10h67m-67 10h67" stroke="#59568a"/><path d="M444 144q12-13 22 0t21 0 24 0m-67 10q12-13 22 0t21 0 24 0m-67 10q12-13 22 0t21 0 24 0" stroke="#59568a"/><path d="M304 145h31m-15-15v30" stroke="#eeebff"/></g>
+ <g text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#4d4980"><text x="162" y="76">SOURCE</text><text x="320" y="76">FILTER</text><text x="478" y="76">EXPORT</text></g>
+</svg>

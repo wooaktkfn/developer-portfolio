@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { sitePath } from '../../lib/paths';
+import Document from '../../components/Document.astro';
+import type { Entry } from '../../lib/content';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Tags from '../../components/Tags.astro';
+import { articles, projects, displayDate, projectUrl } from '../../lib/content';
+
+export const getStaticPaths = () => articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+interface Props { article: Entry<'blog'> }
+const { article } = Astro.props;
+const { data } = article;
+const draft = 'preview' in article ? article.preview : undefined;
+const rendered = 'preview' in article ? undefined : await render(article);
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? draft?.headings ?? [];
+const project = projects.find((entry) => entry.id === data.project);
+const related = articles.filter(({id}) => data.related.includes(id));
+---
+<Layout title={data.title} description={data.description}>
+  <article class="wrap page section">
+    <a class="back" href={sitePath('blog/')}>← 기술 블로그</a>
+    <header class="detail-head">
+      <p class="eyebrow">{data.topic ?? "개발 노트"} · <time datetime={data.date}>{displayDate(data.date)}</time>{data.updated && <> · 수정 <time datetime={data.updated}>{displayDate(data.updated)}</time></>}</p>
+      <h1>{data.title}</h1><p class="lede">{data.description}</p>
+      <Tags tags={data.tags} />
+      <p class="period">{project ? <>사례 프로젝트 · <a href={projectUrl(project.id)}>{project.data.title} ↗</a></> : "독립 기술 글"}</p>
+    </header>
+    <Document headings={headings}>{Content ? <Content /> : <Fragment set:html={draft?.html} />}</Document>
+    {related.length > 0 && <section class="related"><h2>연관 글</h2><div class="article-list">{related.map((entry) => <ArticleRow article={entry} />)}</div></section>}
+  </article>
+</Layout>

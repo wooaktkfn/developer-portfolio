@@ -1,0 +1,23 @@
+---
+import type { Entry } from '../lib/content';
+import { mediaUrl } from '../lib/paths';
+
+interface Props { data: Entry<'projects'>['data'] }
+const { data } = Astro.props;
+const items = data.media ?? (data.visual ? [{
+  file: data.visual + '.svg',
+  kind: '개념도',
+  alt: data.title + '의 처리 흐름 개념도',
+  caption: '구성 요소의 책임을 요약한 개념도',
+  width: 640,
+  height: 290,
+}] : []);
+---
+{items.length > 0 && <section class="project-visuals" aria-label="프로젝트 시각 자료">
+  {items.map((item) => <figure data-media-kind={item.kind}>
+    <a href={mediaUrl(item.file)} aria-label={item.alt + ' · 이미지 크게 보기'}>
+      <img src={mediaUrl(item.file)} alt={item.alt} width={item.width} height={item.height} decoding="async" />
+    </a>
+    <figcaption><strong>{item.kind}</strong> <span>{item.caption}</span> <a href={mediaUrl(item.file)}>크게 보기 <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>)}
+</section>}

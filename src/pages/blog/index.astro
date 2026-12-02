@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { articles } from '../../lib/content';
+const tags = [...new Set(articles.flatMap(({data}) => data.tags))].sort((a, b) => a.localeCompare(b, 'ko'));
+const topics = [...new Set(articles.map(({data}) => data.topic ?? '기타'))];
+---
+<Layout title="기술 블로그" description="C# 상태 모델링, 테스트와 배포, 웹 그래픽의 설계 사례.">
+  <section class="wrap page section">
+    <header class="page-head"><h1>기술 블로그</h1><p class="lede">어떤 제약 때문에 설계를 선택했고, 결과를 어디까지 확인했는지 기록합니다.</p></header>
+    {articles.length ? <>
+      <div id="blog-filters" hidden>
+        <div class="blog-filter-fields">
+        <label class="topic-filter">주제 <select id="blog-topic"><option value="">전체 주제</option>{topics.map((topic) => <option>{topic}</option>)}</select></label>
+        <label class="topic-filter">글 유형 <select id="blog-context"><option value="">전체 유형</option><option value="independent">독립 기술 글</option><option value="case">프로젝트 사례</option></select></label>
+        </div>
+        <div class="tag-filters" aria-label="기술 태그" role="group">
+          <button type="button" data-tag="" aria-pressed="true">전체</button>
+          {tags.map((tag) => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
+        </div>
+      </div>
+      <p id="blog-count" class="results" aria-live="polite">{articles.length}개 글</p>
+      <div class="article-list">{articles.map((article) => <ArticleRow article={article} />)}</div>
+      <p id="no-posts" class="empty" hidden>조건에 맞는 글이 없습니다.</p>
+    </> : <p class="empty">게시된 글이 없습니다.</p>}
+  </section>
+</Layout>
+<script>
+  const filters = document.querySelector<HTMLElement>('#blog-filters');
+  if (filters) {
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button')];
+    const topic = filters.querySelector<HTMLSelectElement>('#blog-topic')!;
+    const context = filters.querySelector<HTMLSelectElement>('#blog-context')!;
+    const entries = [...document.querySelectorAll<HTMLElement>('[data-entry]')];
+    const count = document.querySelector('#blog-count')!;
+    const empty = document.querySelector<HTMLElement>('#no-posts')!;
+    let tag = '';
+    function filter() {
+      let shown = 0;
+      for (const entry of entries) {
+        entry.hidden = (!!topic.value && entry.dataset.topic !== topic.value)
+          || (!!context.value && entry.dataset.context !== context.value)
+          || (!!tag && !entry.dataset.tags?.split('|').includes(tag));
+        shown += Number(!entry.hidden);
+      }
+      count.textContent = shown + '개 글';
+      empty.hidden = shown > 0;
+    }
+    filters.hidden = false;
+    topic.addEventListener('change', filter);
+    context.addEventListener('change', filter);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        tag = button.dataset.tag ?? '';
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        filter();
+      });
+    }
+  }
+</script>

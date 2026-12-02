@@ -1,0 +1,19 @@
+---
+import type { Entry } from '../lib/content';
+import { articleUrl, displayDate, projectUrl, projects } from '../lib/content';
+import Tags from './Tags.astro';
+
+interface Props { article: Entry<'blog'> }
+const { article } = Astro.props;
+const { date, title, description, tags, topic, project } = article.data;
+const linked = project ? projects.find(({id}) => id === project) : undefined;
+---
+<article class="article-row" data-entry data-context={linked ? "case" : "independent"} data-topic={topic ?? "기타"} data-tags={tags.join('|')}>
+  <time datetime={date}>{displayDate(date)}</time>
+  <div>
+    <h3><a href={articleUrl(article.id)}>{title}<span aria-hidden="true"> ↗</span></a></h3>
+    <p>{description}</p>
+    <p class="article-meta">{topic ?? "개발 노트"}<span aria-hidden="true"> · </span>{linked ? <a href={projectUrl(linked.id)}>{linked.data.title}</a> : "독립 기술 글"}</p>
+    <Tags tags={tags} />
+  </div>
+</article>

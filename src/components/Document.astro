@@ -1,0 +1,20 @@
+---
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const { headings } = Astro.props;
+---
+<div class="document">
+  <aside class="toc">
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">이 페이지에서</h2>
+      <ol>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ol>
+    </nav>
+  </aside>
+  <div class="prose"><slot /></div>
+</div>
+
+<script>
+  for (const element of document.querySelectorAll<HTMLElement>('.prose table, .prose pre')) {
+    element.tabIndex = 0;
+    if (element.tagName === 'PRE') element.setAttribute('aria-label', '코드 예제');
+  }
+</script>

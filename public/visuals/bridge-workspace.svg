@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+<rect width="640" height="290" fill="#e7edf5"/>
+<path d="M0 38H640M0 252H640" stroke="#cbd5e2"/>
+<g stroke="#526b87" stroke-width="2" fill="none"><path d="M186 145h32m-6-5 6 5-6 5m200-5h32m-6-5 6 5-6 5"/></g>
+<g text-anchor="middle" font-family="monospace"><rect x="28" y="100" width="152" height="90" rx="8" fill="#f9fbfe" stroke="#9bacc2"/><text x="104" y="137" fill="#213b58" font-size="15" font-weight="700">READ + EDIT</text><text x="104" y="160" fill="#435973" font-size="9">EXPECTED REVISION</text><rect x="254" y="100" width="152" height="90" rx="8" fill="#203b58" stroke="#9bacc2"/><text x="330" y="137" fill="#fff" font-size="15" font-weight="700">FILE CORE</text><text x="330" y="160" fill="#d4e8ff" font-size="9">CHECK / APPLY</text><rect x="480" y="100" width="152" height="90" rx="8" fill="#f9fbfe" stroke="#9bacc2"/><text x="556" y="137" fill="#213b58" font-size="15" font-weight="700">OPERATION</text><text x="556" y="160" fill="#435973" font-size="9">RESULT / UNKNOWN</text></g>
+</svg>

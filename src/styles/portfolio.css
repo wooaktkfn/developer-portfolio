@@ -1,0 +1,49 @@
+:root { --paper:#f8f7f2; --ink:#1b2634; --muted:#4d5867; --line:#d8dce3; --accent:#254c82; --dark:#182739; --lime:#daedff; }
+.hero { background:#e9eef5; padding-block:clamp(2.5rem,6vw,5.4rem); }
+.hero-grid { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
+.hero h1 { font-weight:800; letter-spacing:-.065em; line-height:1.16; }
+.hero-panel { border-radius:9px; box-shadow:none; }
+.panel-stage::before { background:#9bc3ea; }
+.panel-label { color:#c4d2e3; }
+.panel-stage a { color:#e4f0ff; }
+.panel-stage small { color:#c2cddd; }
+.profile-link { align-self:center; padding:.5rem .2rem; }
+.catalog { display:flex; flex-wrap:wrap; gap:.55rem 1.4rem; margin-top:1.35rem; color:var(--muted); font-size:.83rem; }
+.catalog strong { color:var(--ink); margin-right:.15rem; font:700 .95rem var(--mono); }
+.feature-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.feature-cards .project-copy h3 { font-size:1.23rem; }
+.project-card { border-radius:9px; }
+.cover { background:#e8eef3; }
+.cover[data-kind="기존 실행 화면"] img { height:100%; object-fit:contain; }
+.blog-band { background:#edf0f5; }
+.tags li { color:#294c73; background:#e9eff7; }
+.summary { background:#edf1f6; }
+.case-facts,.technical-areas,.project-visuals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.case-facts { margin:0 0 1.55rem; }
+.case-facts section,.technical-areas section { border:1px solid var(--line); padding:1rem 1.25rem; border-radius:8px; background:white; }
+.case-facts h2,.technical-areas h3 { font-size:1.05rem; margin-bottom:.5rem; }
+.case-facts p,.technical-areas li { font-size:.92rem; }
+.technical-areas ul { margin:0; padding-left:1.15rem; }
+.project-visuals { margin:0 0 2.25rem; align-items:start; }
+.project-visuals figure { margin:0; min-width:0; }
+.project-visuals figure > a { display:grid; place-items:center; background:#e7ecf3; border-radius:8px; border:1px solid var(--line); }
+.project-visuals img { width:100%; max-height:24rem; object-fit:contain; }
+.project-visuals figcaption { font-size:.84rem; margin-top:.4rem; color:var(--muted); }
+.project-visuals figcaption strong { color:var(--ink); margin-right:.3rem; }
+.project-visuals figcaption a { display:inline-block; margin-left:.35rem; }
+.prose table { display:block; max-width:100%; width:max-content; overflow-x:auto; border-collapse:collapse; font-size:.89rem; margin:1.2rem 0; }
+.prose td,.prose th { border:1px solid var(--line); padding:.48rem .65rem; vertical-align:top; min-width:6.25rem; }
+.prose th { color:var(--ink); background:#e9eff7; text-align:left; }
+.prose pre { max-width:100%; }
+@media (max-width:900px) { .feature-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) { .hero-grid,.feature-cards,.project-visuals,.case-facts,.technical-areas { grid-template-columns:minmax(0,1fr); } }
+
+.prose :is(pre,table):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+.cover { position:relative; }
+.cover[data-kind="기존 실행 화면"] img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+@media (min-width:901px) {
+  .feature-cards .project-card:last-child:nth-child(3n+1):not(:first-child) {
+    grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center;
+  }
+}

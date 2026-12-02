@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import '../styles/portfolio.css';
+import { sitePath } from '../lib/paths';
+import { isReview } from '../lib/content';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projects/', label: '프로젝트' },
+  { href: '/blog/', label: '기술 블로그' },
+  { href: '/about/', label: '소개' },
+];
+const fullTitle = path === sitePath('/') ? '개발 포트폴리오 | wooaktkfn' : title + ' | wooaktkfn';
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(isReview || noindex) && <meta name="robots" content="noindex,nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/mark.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="기술 블로그" href={sitePath('/rss.xml')} />
+    <link rel="sitemap" href={sitePath('/sitemap-index.xml')} />
+  </head>
+  <body data-local-review={isReview ? 'true' : undefined}>
+    <a class="skip" href="#main">본문으로 이동</a>
+    <header class="site-header">
+      <div class="wrap site-nav">
+        <a class="brand" href={sitePath('/')} aria-label="wooaktkfn 홈"><span aria-hidden="true" class="brand-mark">w</span>wooaktkfn<span class="brand-divider"></span><span class="brand-caption">개발 포트폴리오</span></a>
+        <nav aria-label="주 메뉴">
+          {nav.map(({href, label}) => <a href={sitePath(href)} aria-current={path === sitePath(href) ? 'page' : undefined} class:list={[path.startsWith(sitePath(href)) && 'active']}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    {isReview && <aside class="review-banner"><div class="wrap">로컬 검토본 · 사용자 검토 후 공개</div></aside>}
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <a class="brand" href={sitePath('/')}><span aria-hidden="true" class="brand-mark">w</span>wooaktkfn</a>
+        <div><a href="https://github.com/wooaktkfn">GitHub ↗</a><a href={sitePath('/rss.xml')}>RSS</a></div>
+      </div>
+    </footer>
+  </body>
+</html>

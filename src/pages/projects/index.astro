@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../lib/content';
+
+const groups = [
+  { title: '회사 실무', entries: projects.filter(({data}) => data.type === '실무 프로젝트') },
+  { title: '개인·기술 사례', entries: projects.filter(({data}) => data.type !== '실무 프로젝트') },
+];
+const filters = [
+  { name: 'focus', label: '직무', values: projects.map(({data}) => data.focus) },
+  { name: 'tech', label: '기술', values: projects.flatMap(({data}) => data.tags) },
+  { name: 'type', label: '유형', values: projects.map(({data}) => data.type) },
+  { name: 'status', label: '상태', values: projects.map(({data}) => data.status) },
+];
+---
+<Layout title="프로젝트" description="프로젝트의 설계, 구현과 검증 범위를 정리한 사례 연구.">
+  <section class="wrap page section">
+    <header class="page-head"><h1>프로젝트</h1><p class="lede">분야별 설계와 검증 사례입니다. 직무, 기술, 유형, 상태를 조합해 찾아볼 수 있습니다.</p></header>
+    {projects.length ? <>
+      <form id="project-filters" class="filters" role="search" hidden>
+        <label class="search">프로젝트 검색<input name="query" type="search" placeholder="이름, 기술 또는 설명" /></label>
+        {filters.map(({name, label, values}) => <label>{label}<select name={name}><option value="">전체</option>{[...new Set(values)].sort((a, b) => a.localeCompare(b, 'ko')).map((value) => <option>{value}</option>)}</select></label>)}
+        <button class="button secondary" type="reset">초기화</button>
+      </form>
+      <p id="project-count" class="results" aria-live="polite">{projects.length}개 프로젝트</p>
+      {groups.filter(({entries}) => entries.length).map(({title, entries}) => <section class="project-group" data-project-group><h2>{title}</h2><div class="cards">{entries.map((project) => <ProjectCard project={project} cover />)}</div></section>)}
+      <p id="no-projects" class="empty" hidden>조건에 맞는 프로젝트가 없습니다.</p>
+    </> : <p class="empty">게시된 프로젝트가 없습니다.</p>}
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-filters');
+  if (form) {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
+    const groups = document.querySelectorAll<HTMLElement>('[data-project-group]');
+    const count = document.querySelector('#project-count')!;
+    const empty = document.querySelector<HTMLElement>('#no-projects')!;
+    const fields = ['focus', 'tech', 'type', 'status'] as const;
+    const normalize = (value: string) => value.normalize('NFC').toLocaleLowerCase('ko');
+    function filter() {
+      if (!form) return;
+      const values = new FormData(form);
+      const words = normalize(String(values.get('query') ?? '')).trim().split(/\s+/);
+      let shown = 0;
+      for (const card of cards) {
+        const matches = words.every((word) => normalize(card.dataset.search ?? '').includes(word))
+          && fields.every((field) => {
+            const value = values.get(field);
+            return !value || (card.dataset[field] ?? '').split('|').includes(String(value));
+          });
+        card.hidden = !matches;
+        shown += Number(matches);
+      }
+      for (const group of groups) group.hidden = !group.querySelector('[data-project]:not([hidden])');
+      count.textContent = shown + '개 프로젝트';
+      empty.hidden = shown !== 0;
+    }
+    form.hidden = false;
+    form.addEventListener('input', filter);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('reset', () => window.setTimeout(filter, 0));
+  }
+</script>
